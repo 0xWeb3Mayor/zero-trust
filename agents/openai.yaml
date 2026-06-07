@@ -1,0 +1,4 @@
+interface:
+  display_name: "Zero Trust AI Agents"
+  short_description: "Assess and harden autonomous AI agents"
+  default_prompt: "Use $zero-trust-ai-agents to threat model and harden this agentic AI deployment."

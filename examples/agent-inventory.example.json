@@ -1,0 +1,72 @@
+{
+  "name": "customer-support-summary-agent",
+  "target_tier": "enterprise",
+  "environment": "production",
+  "regulated_data": ["customer_data", "pii"],
+  "controls": {
+    "identity": {
+      "unique_cryptographic_identity": true,
+      "certificate_lifecycle": false,
+      "hardware_attestation": false
+    },
+    "credentials": {
+      "short_lived_scoped_tokens": true,
+      "no_embedded_static_secrets": true,
+      "hardware_bound_credentials": false
+    },
+    "access": {
+      "deny_by_default": true,
+      "tool_allowlist": true,
+      "least_privilege_roles": true,
+      "abac": false,
+      "jit_access": false
+    },
+    "isolation": {
+      "identity_based_isolation": true,
+      "sandboxed_execution": true,
+      "confidential_computing": false
+    },
+    "observability": {
+      "logs_tool_data_external": true,
+      "request_trace_ids": true,
+      "immutable_audit_trails": false,
+      "distributed_tracing": false,
+      "siem_streaming": false
+    },
+    "monitoring": {
+      "manual_behavior_baseline": true,
+      "automated_first_pass_triage": true,
+      "statistical_anomaly_detection": false,
+      "automatic_containment": false
+    },
+    "input_output": {
+      "input_schema_and_length_validation": true,
+      "prompt_injection_pattern_filtering": false,
+      "untrusted_content_delimiting": true,
+      "sensitive_output_filtering": true,
+      "human_approval_high_risk": true
+    },
+    "integrity_recovery": {
+      "version_controlled_config": true,
+      "signed_config": false,
+      "documented_rollback": true,
+      "automated_rollback": false
+    },
+    "memory": {
+      "memory_isolation": true,
+      "source_attribution": false,
+      "context_integrity_validation": false,
+      "retention_ttl": true,
+      "rollback_or_quarantine": false
+    },
+    "governance": {
+      "acceptable_use_policy": true,
+      "agent_incident_response": false,
+      "cross_functional_review": false,
+      "pipeline_policy_checks": false
+    }
+  },
+  "notes": [
+    "This sample intentionally has Enterprise gaps for demonstration."
+  ]
+}
